@@ -1,6 +1,12 @@
-from src.evaluation import train_test_split
+from src.evaluation import evaluate_user
 
-train_df, test_df = train_test_split()
+score = evaluate_user(
+    user_id=1,
+    relevant_artists=[
+        "Simple Plan",
+        "The Offspring"
+    ],
+    k=3
+)
 
-print("Train:", len(train_df))
-print("Test:", len(test_df))
+print(f"Precision@3: {score:.2f}")
