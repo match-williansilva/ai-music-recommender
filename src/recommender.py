@@ -1,13 +1,16 @@
-from typing import Any
-
 import pandas as pd
-from sklearn.metrics.pairwise import cosine_similarity
 
+from typing import Any
+from sklearn.metrics.pairwise import cosine_similarity
 from src.data_loader import load_user_artist_ratings
 
 
-def recommend_artists(user_id: int, top_n: int = 5) -> list[dict[str, Any]]:
-    df = load_user_artist_ratings()
+def recommend_artists(
+    user_id: int,
+    top_n: int = 5,
+    ratings_df: pd.DataFrame | None = None
+) -> list[dict[str, Any]]:
+    df = ratings_df if ratings_df is not None else load_user_artist_ratings()
 
     if user_id not in df["user_id"].unique():
         raise ValueError(f"User {user_id} not found")

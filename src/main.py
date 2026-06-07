@@ -1,12 +1,5 @@
-from src.evaluation import evaluate_user
+from src.evaluation import evaluate_all_users_holdout
 
-score = evaluate_user(
-    user_id=1,
-    relevant_artists=[
-        "Simple Plan",
-        "The Offspring"
-    ],
-    k=3
-)
+score = evaluate_all_users_holdout(k=3)
 
-print(f"Precision@3: {score:.2f}")
+print(f"Average Holdout Precision@3: {score:.4f}")
